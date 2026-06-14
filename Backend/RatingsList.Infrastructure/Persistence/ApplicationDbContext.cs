@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RatingsList.Domain.Entities;
+using RatingsList.Application.Common.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace RatingsList.Infrastructure.Persistence
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : DbContext, IApplicationDbContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
@@ -27,7 +28,7 @@ namespace RatingsList.Infrastructure.Persistence
             base.OnModelCreating(modelBuilder);
 
             // Configure the self-referencing many-to-many relationship for followers
-            // Using Restrict to prevent multiple cascade paths in SQL Server
+            // Using Restrict to prevent multiple cascade paths in SQL 
             modelBuilder.Entity<UserFollower>()
                 .HasOne(uf => uf.Follower)
                 .WithMany(u => u.Following)
